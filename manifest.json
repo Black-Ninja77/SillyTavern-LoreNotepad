@@ -1,0 +1,10 @@
+{
+    "display_name": "Lore Notepad",
+    "loading_order": 10,
+    "js": "index.js",
+    "css": "style.css",
+    "author": "you",
+    "version": "1.0.0",
+    "homePage": "",
+    "auto_update": false
+}

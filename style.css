@@ -1,0 +1,177 @@
+/* ── Lore Notepad — style.css ───────────────────────────────────────────── */
+
+#ln-panel {
+    position: fixed;
+    z-index: 9999;
+    top: 80px;
+    left: 80px;
+    width: 360px;
+    height: 400px;
+    min-width: 280px;
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--grey-color, #1e1e2e);
+    color: var(--white-color, #cdd6f4);
+    border: 1px solid var(--border-color, #45475a);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    font-family: inherit;
+    font-size: 0.9rem;
+    overflow: hidden;
+    resize: none; /* we do manual resize */
+    user-select: none;
+}
+
+/* ── Title bar ─────────────────────────────────────────────────────────── */
+
+#ln-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: var(--header-color, #181825);
+    border-bottom: 1px solid var(--border-color, #45475a);
+    cursor: grab;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+#ln-titlebar:active { cursor: grabbing; }
+
+#ln-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    color: var(--blue-color, #89b4fa);
+}
+
+#ln-title-buttons {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+#ln-title-buttons button {
+    background: transparent;
+    border: none;
+    color: var(--white-color, #cdd6f4);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: background 0.15s;
+}
+#ln-title-buttons button:hover { background: rgba(255,255,255,0.12); }
+
+/* ── Config dropdowns ──────────────────────────────────────────────────── */
+
+#ln-config {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    gap: 5px 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color, #45475a);
+    flex-shrink: 0;
+}
+
+#ln-config label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary-color, #a6adc8);
+    user-select: none;
+}
+
+#ln-config select {
+    width: 100%;
+    padding: 3px 6px;
+    background: var(--input-background-color, #313244);
+    color: var(--white-color, #cdd6f4);
+    border: 1px solid var(--border-color, #45475a);
+    border-radius: 4px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    outline: none;
+    appearance: auto;
+}
+#ln-config select:focus { border-color: var(--blue-color, #89b4fa); }
+#ln-config select:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Textarea ──────────────────────────────────────────────────────────── */
+
+#ln-editor-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 8px 10px 4px;
+}
+
+#ln-editor {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    background: var(--input-background-color, #1e1e2e);
+    color: var(--white-color, #cdd6f4);
+    border: 1px solid var(--border-color, #45475a);
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.15s;
+    user-select: text;
+    box-sizing: border-box;
+}
+#ln-editor:focus { border-color: var(--blue-color, #89b4fa); }
+#ln-editor:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+#ln-editor::placeholder { color: var(--secondary-color, #585b70); }
+
+/* ── Status bar ────────────────────────────────────────────────────────── */
+
+#ln-status {
+    padding: 3px 10px 2px;
+    font-size: 0.72rem;
+    color: var(--secondary-color, #a6adc8);
+    min-height: 18px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Resize handle ─────────────────────────────────────────────────────── */
+
+#ln-resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: se-resize;
+    /* Draw a little corner grip */
+    background:
+        linear-gradient(135deg,
+            transparent 0%, transparent 50%,
+            var(--secondary-color, #585b70) 50%, var(--secondary-color, #585b70) 56%,
+            transparent 56%),
+        linear-gradient(135deg,
+            transparent 0%, transparent 65%,
+            var(--secondary-color, #585b70) 65%, var(--secondary-color, #585b70) 71%,
+            transparent 71%);
+    opacity: 0.6;
+    border-radius: 0 0 6px 0;
+}
+#ln-resize-handle:hover { opacity: 1; }
