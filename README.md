@@ -9,7 +9,7 @@ A minimal floating window that keeps one lorebook entry always at your fingertip
 - **Floating, draggable, resizable** panel — sits on top of everything else
 - **Live link** to a single lorebook entry — edits auto-save 1.5 s after you stop typing
 - **Manual save** via the 💾 button
-- **Slash command** `/lnote` to toggle on/off from the chat bar
+- **Slash command** `/lnote` to toggle on/off from the chat bar (Recommend you make a QR script to toggle)
 - Position and size are remembered across page reloads
 - Uses ST's own dark-mode CSS variables so it blends with any theme
 
